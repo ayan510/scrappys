@@ -49,8 +49,10 @@ export default function App() {
     { id: 6, name: 'Steel', price: '₹50', image: steelImg }
   ]);
 
-
-
+  useEffect(() => {
+    // Set the body class for global dark mode (for modals/portals)
+    document.body.className = darkTheme ? 'dark' : 'light';
+  }, [darkTheme]);
 
   const addAdmin = () => {
     if (adminEmail && !admins.includes(adminEmail)) {
@@ -61,7 +63,11 @@ export default function App() {
   };
 
   return (
-    <Container fluid style={{ padding: '10px' }}>
+    <Container
+      fluid
+      className={darkTheme ? 'dark' : 'light'}
+      style={{ padding: '10px', minHeight: "100vh" }}
+    >
       <MyContext.Provider value={{ user, setUser, params, setParams, doLogin, admins }}>
         <Sidebar.Pushable>
           <Sidebar
@@ -144,14 +150,12 @@ export default function App() {
                 </Button>
               </div>
 
-
-              <div className={darkTheme ? 'dark' : 'light'}>
-                {params.page === 'Home' && <Home />}
-                {params.page === 'Products' && <Products products={products} setProducts={setProducts} />}
-                {params.page === 'History' && <History />}
-                {params.page === 'Store510' && <Store510 />}
-                {params.page === 'Mall' && <Mall products={products} />}
-              </div>
+              {/* Remove the inner .dark/.light class */}
+              {params.page === 'Home' && <Home />}
+              {params.page === 'Products' && <Products products={products} setProducts={setProducts} />}
+              {params.page === 'History' && <History />}
+              {params.page === 'Store510' && <Store510 />}
+              {params.page === 'Mall' && <Mall products={products} />}
             </Segment>
           </Sidebar.Pusher>
         </Sidebar.Pushable>
